@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:proyek_kuis/data/animals_data.dart';
-import 'package:proyek_kuis/data/gameData.dart';
-import 'package:proyek_kuis/model/animal_model.dart';
-import 'package:proyek_kuis/model/game.dart';     
+import 'package:proyek_kuis/data/product_data.dart';
+import 'package:proyek_kuis/model/product_model.dart';
 import 'package:proyek_kuis/widget/card_list.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -17,55 +15,60 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  List<Game> _animals = [];                    // GANTI
-  List<Game> _filteredAnimals = [];            // GANTI  
-  List<String> _favoritedAnimalNames = [];       // GANTI
+  List<Product> _products = []; 
+  List<Product> _filteredProducts = []; 
+  List<String> _favoritedProductNames = []; 
 
-  void _filterGame(String value) {
-    List<Game> results = [];                   // GANTI
-    results = _animals.where((animal) {          // GANTI
-      return animal.name.toLowerCase().contains(value.toLowerCase());
+  void _filterproduct(String value) {
+    List<Product> results = []; 
+    results = _products.where((product) {
+      return product.name.toLowerCase().contains(value.toLowerCase());
     }).toList();
 
     setState(() {
-      _filteredAnimals = results;                // GANTI
+      _filteredProducts = results;
     });
   }
 
-  void _toogleFavorite(String currentName) {     // GANTI: int → String
-    if (_favoritedAnimalNames.contains(currentName)) {           // GANTI
-      final newFavoritedAnimalNames = _favoritedAnimalNames.where((name) {  // GANTI
-        return name != currentName;             // GANTI
+  void _toogleFavorite(String currentName) {
+    if (_favoritedProductNames.contains(currentName)) {
+      // 
+      final newFavoritedProductNames = _favoritedProductNames.where((name) {
+        // 
+        return name != currentName; 
       }).toList();
 
       setState(() {
-        _favoritedAnimalNames = newFavoritedAnimalNames;         // GANTI
+        _favoritedProductNames = newFavoritedProductNames; 
       });
     } else {
-      final newFavoritedAnimalNames = [..._favoritedAnimalNames]; // GANTI + perbaiki bug
-      newFavoritedAnimalNames.add(currentName);  // GANTI
+      final newFavoritedProductNames = [
+        ..._favoritedProductNames,
+      ]; 
+      newFavoritedProductNames.add(currentName); 
 
       setState(() {
-        _favoritedAnimalNames = newFavoritedAnimalNames;         // GANTI
+        _favoritedProductNames = newFavoritedProductNames; 
       });
     }
   }
 
-  bool _isFavorited(String name) {               // GANTI: int → String
-    return _favoritedAnimalNames.contains(name); // GANTI
+  bool _isFavorited(String name) {
+    return _favoritedProductNames.contains(name); 
   }
 
   @override
   void initState() {
     super.initState();
-    _animals = dummyGames;                     // GANTI
-    _filteredAnimals = dummyGames;             // GANTI
+    _products = dummyProducts; 
+    _filteredProducts = dummyProducts; 
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -119,10 +122,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 child: Center(
                   child: TextFormField(
-                    onChanged: _filterGame,
+                    onChanged: _filterproduct,
                     decoration: InputDecoration(
                       label: Text('Pencarian', style: GoogleFonts.poppins()),
-                      hintText: 'Tiger, Mammal...',              // GANTI
+                      hintText: 'Wireless, Mechanical...',  
                       hintStyle: GoogleFonts.poppins(
                         color: Colors.grey.shade400,
                       ),
@@ -154,7 +157,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-              Expanded(child: _buildGameList()),                 // GANTI: Container dihapus
+              Expanded(child: _buildGameList()), 
             ],
           ),
         ),
@@ -164,7 +167,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildGameList() {
     return CardList(
-      animals: _filteredAnimals,                  // GANTI
+      products: _filteredProducts,  
       onFavoriteTab: _toogleFavorite,
       isFavorited: _isFavorited,
     );

@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:proyek_kuis/model/animal_model.dart';
-import 'package:proyek_kuis/model/game.dart';
+import 'package:proyek_kuis/model/product_model.dart';
 import 'package:proyek_kuis/screen/detail_screen.dart';
 
-class CardAnimal extends StatelessWidget {
-  final Game animal; // Parameter 'animal'
-  final Function(String) isFavorited; // String untuk nama hewan
-  final Function(String) onFavoriteTab; // String untuk nama hewan
+class CardProduct extends StatelessWidget {
+  final Product product; 
+  final Function(String) isFavorited; 
+  final Function(String) onFavoriteTab; 
 
-  const CardAnimal({
+  const CardProduct({
     super.key,
-    required this.animal, // WAJIB named parameter 'animal'
+    required this.product,
     required this.onFavoriteTab,
     required this.isFavorited,
   });
@@ -24,7 +23,7 @@ class CardAnimal extends StatelessWidget {
           context,
           MaterialPageRoute(
             builder: (context) => DetailScreen(
-              animal: animal, // Kirim 'animal' ke DetailScreen
+              product: product, 
               onFavoriteTab: onFavoriteTab,
               isFavorited: isFavorited,
             ),
@@ -53,7 +52,7 @@ class CardAnimal extends StatelessWidget {
                 topRight: Radius.circular(20),
               ),
               child: Image.network(
-                animal.image,
+                product.image,
                 width: double.infinity,
                 height: 200,
                 fit: BoxFit.cover,
@@ -66,7 +65,7 @@ class CardAnimal extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    animal.name,
+                    product.name,
                     style: GoogleFonts.poppins(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
@@ -74,15 +73,13 @@ class CardAnimal extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 6),
+                  
                   Text(
-                    '${animal.type} • ${animal.habitat.join(", ")}',
+                    product.category,
                     style: GoogleFonts.poppins(
-                      fontSize: 13,
+                      fontSize: 14,
                       color: Colors.grey.shade600,
-                      height: 1.5,
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),

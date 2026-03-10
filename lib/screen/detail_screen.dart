@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:proyek_kuis/model/animal_model.dart';
-import 'package:proyek_kuis/model/game.dart';  // GANTI
+import 'package:proyek_kuis/model/product_model.dart';
 
 class DetailScreen extends StatefulWidget {
-  final Game animal;                               // GANTI: Game → Animal
-  final Function(String) isFavorited;                // GANTI: int → String
-  final Function(String) onFavoriteTab;              // GANTI: int → String
-  
+  final Product product; 
+  final Function(String) isFavorited; 
+  final Function(String) onFavoriteTab; 
+
   const DetailScreen({
     super.key,
-    required this.animal,                            // GANTI: game → animal
+    required this.product, 
     required this.onFavoriteTab,
     required this.isFavorited,
   });
@@ -25,11 +24,11 @@ class _DetailScreenState extends State<DetailScreen> {
   @override
   void initState() {
     super.initState();
-    _isFav = widget.isFavorited(widget.animal.name);  // GANTI: .id → .name
+    _isFav = widget.isFavorited(widget.product.name); 
   }
 
   void _toggleFavorite() {
-    widget.onFavoriteTab(widget.animal.name);          // GANTI: .id → .name
+    widget.onFavoriteTab(widget.product.name); 
     setState(() {
       _isFav = !_isFav;
     });
@@ -44,7 +43,7 @@ class _DetailScreenState extends State<DetailScreen> {
           icon: const Icon(Icons.arrow_back, color: Colors.white),
         ),
         title: Text(
-          widget.animal.name,                          // GANTI: game → animal
+          widget.product.name, 
           style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
@@ -66,7 +65,8 @@ class _DetailScreenState extends State<DetailScreen> {
             colors: [Color(0xFFF5F5FA), Color(0xFFE8E6F0)],
           ),
         ),
-        child: SingleChildScrollView(                  // TAMBAH: biar bisa scroll
+        child: SingleChildScrollView(
+          // TAMBAH: biar bisa scroll
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -86,7 +86,7 @@ class _DetailScreenState extends State<DetailScreen> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(20),
                   child: Image.network(
-                    widget.animal.image,               // GANTI: game → animal
+                    widget.product.image, 
                     fit: BoxFit.cover,
                     height: 250,
                     width: double.infinity,
@@ -94,7 +94,7 @@ class _DetailScreenState extends State<DetailScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-              
+
               // Content Card
               Container(
                 width: double.infinity,
@@ -113,13 +113,12 @@ class _DetailScreenState extends State<DetailScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Header dengan Favorite
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
                           child: Text(
-                            widget.animal.name,        // GANTI
+                            widget.product.name,
                             style: GoogleFonts.poppins(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
@@ -137,77 +136,49 @@ class _DetailScreenState extends State<DetailScreen> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    
-                    // Type
+
+                    // Price
                     Text(
-                      'Type: ${widget.animal.type}',   // GANTI: releaseDate → type
+                      'IDR: ${widget.product.price}', 
                       style: GoogleFonts.poppins(
                         fontSize: 14,
                         color: Colors.grey.shade600,
                       ),
                     ),
                     const Divider(height: 24),
-                    
+
                     // Stats Row
                     Row(
                       children: [
-                        _buildStat('Weight', '${widget.animal.weight} kg'),    // TAMBAH
-                        const SizedBox(width: 24),
-                        _buildStat('Height', '${widget.animal.height} cm'),    // TAMBAH
+                        _buildStat(
+                          'Rating',
+                          '${widget.product.rating}',
+                        ), // TAMBAH
+                        const SizedBox(width: 24), 
                       ],
                     ),
                     const Divider(height: 24),
-                    
-                    // Habitat
+
                     Text(
-                      'Habitat',
+                      widget
+                          .product
+                          .description, 
                       style: GoogleFonts.poppins(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                        color: Colors.grey.shade800,
                       ),
                     ),
+
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 8,
-                      children: widget.animal.habitat.map((h) {
+                      children: widget.product.category.split(',').map((h) {
+                      
                         return Chip(
                           label: Text(h),
-                          backgroundColor: const Color(0xFF6C63FF).withOpacity(0.1),
-                        );
-                      }).toList(),
-                    ),
-                    const Divider(height: 24),
-                    
-                    // Activities
-                    Text(
-                      'Activities',
-                      style: GoogleFonts.poppins(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: widget.animal.activities.map((activity) {
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 4),
-                          child: Row(
-                            children: [
-                              const Icon(Icons.check_circle, 
-                                size: 16, 
-                                color: Color(0xFF6C63FF)
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                activity,
-                                style: GoogleFonts.poppins(
-                                  fontSize: 14,
-                                  color: Colors.grey.shade700,
-                                ),
-                              ),
-                            ],
-                          ),
+                          backgroundColor: const Color(
+                            0xFF6C63FF,
+                          ).withOpacity(0.1),
                         );
                       }).toList(),
                     ),

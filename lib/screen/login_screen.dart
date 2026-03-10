@@ -25,7 +25,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _login() {
     if (_usernameController.text.trim() == "123230100" &&
-        _passwordController.text.trim() == "informatika") {
+        _passwordController.text.trim() == "kuis_123230100") {
       debugPrint('berhasil login');
       Navigator.pushAndRemoveUntil(
         context,
@@ -65,7 +65,7 @@ class _LoginScreenState extends State<LoginScreen> {
             Container(
               child: Center(
                 child: Text(
-                  'Selamat Datang di Proyek Latihan Kuis',
+                  'Selamat Datang',
                   style: GoogleFonts.poppins(
                     fontSize: 24.0,
                     fontWeight: FontWeight.bold,
@@ -103,6 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 padding: EdgeInsets.all(24.0),
                 child: Column(
                   children: [
+                    Image.asset('assets/images/logo.png', height: 200),
                     TextFormField(
                       decoration: InputDecoration(
                         label: Text('Username', style: GoogleFonts.poppins()),
