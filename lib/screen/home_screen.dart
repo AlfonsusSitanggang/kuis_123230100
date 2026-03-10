@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:proyek_kuis/data/animals_data.dart';
 import 'package:proyek_kuis/data/gameData.dart';
-import 'package:proyek_kuis/model/game.dart';
+import 'package:proyek_kuis/model/animal_model.dart';
+import 'package:proyek_kuis/model/game.dart';     
 import 'package:proyek_kuis/widget/card_list.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,49 +17,49 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  List<Game> _games = [];
-  List<Game> _filteredGames = [];
-  List<int> _favoritedGameIds = [];
+  List<Game> _animals = [];                    // GANTI
+  List<Game> _filteredAnimals = [];            // GANTI  
+  List<String> _favoritedAnimalNames = [];       // GANTI
 
   void _filterGame(String value) {
-    List<Game> results = [];
-    results = _games.where((game) {
-      return game.name.toLowerCase().contains(value.toLowerCase());
+    List<Game> results = [];                   // GANTI
+    results = _animals.where((animal) {          // GANTI
+      return animal.name.toLowerCase().contains(value.toLowerCase());
     }).toList();
 
     setState(() {
-      _filteredGames = results;
+      _filteredAnimals = results;                // GANTI
     });
   }
 
-  void _toogleFavorite(int currentId) {
-    if (_favoritedGameIds.contains(currentId)) {
-      final newFavoritedGameIds = _favoritedGameIds.where((id) {
-        return id != currentId;
+  void _toogleFavorite(String currentName) {     // GANTI: int → String
+    if (_favoritedAnimalNames.contains(currentName)) {           // GANTI
+      final newFavoritedAnimalNames = _favoritedAnimalNames.where((name) {  // GANTI
+        return name != currentName;             // GANTI
       }).toList();
 
       setState(() {
-        _favoritedGameIds = newFavoritedGameIds;
+        _favoritedAnimalNames = newFavoritedAnimalNames;         // GANTI
       });
     } else {
-      final newFavoritedGameIds = _favoritedGameIds;
-      newFavoritedGameIds.add(currentId);
+      final newFavoritedAnimalNames = [..._favoritedAnimalNames]; // GANTI + perbaiki bug
+      newFavoritedAnimalNames.add(currentName);  // GANTI
 
       setState(() {
-        _favoritedGameIds = newFavoritedGameIds;
+        _favoritedAnimalNames = newFavoritedAnimalNames;         // GANTI
       });
     }
   }
 
-  bool _isFavorited(int id) {
-    return _favoritedGameIds.contains(id);
+  bool _isFavorited(String name) {               // GANTI: int → String
+    return _favoritedAnimalNames.contains(name); // GANTI
   }
 
   @override
   void initState() {
     super.initState();
-    _games = dummyGames;
-    _filteredGames = dummyGames;
+    _animals = dummyGames;                     // GANTI
+    _filteredAnimals = dummyGames;             // GANTI
   }
 
   @override
@@ -72,7 +74,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         child: Padding(
-          padding: EdgeInsets.fromLTRB(20, 50, 20, 15),
+          padding: const EdgeInsets.fromLTRB(20, 50, 20, 15),
           child: Column(
             children: [
               Container(
@@ -120,21 +122,21 @@ class _HomeScreenState extends State<HomeScreen> {
                     onChanged: _filterGame,
                     decoration: InputDecoration(
                       label: Text('Pencarian', style: GoogleFonts.poppins()),
-                      hintText: 'GTA 6',
+                      hintText: 'Tiger, Mammal...',              // GANTI
                       hintStyle: GoogleFonts.poppins(
                         color: Colors.grey.shade400,
                       ),
-                      border: OutlineInputBorder(
+                      border: const OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(16)),
                         borderSide: BorderSide.none,
                       ),
-                      enabledBorder: OutlineInputBorder(
+                      enabledBorder: const OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(16)),
                         borderSide: BorderSide.none,
                       ),
-                      focusedBorder: OutlineInputBorder(
+                      focusedBorder: const OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(16)),
-                        borderSide: const BorderSide(
+                        borderSide: BorderSide(
                           color: Color(0xFF6C63FF),
                           width: 2,
                         ),
@@ -152,7 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-              Container(child: Expanded(child: _buildGameList())),
+              Expanded(child: _buildGameList()),                 // GANTI: Container dihapus
             ],
           ),
         ),
@@ -162,7 +164,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildGameList() {
     return CardList(
-      games: _filteredGames,
+      animals: _filteredAnimals,                  // GANTI
       onFavoriteTab: _toogleFavorite,
       isFavorited: _isFavorited,
     );

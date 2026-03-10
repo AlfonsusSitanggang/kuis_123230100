@@ -24,8 +24,8 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _login() {
-    if (_usernameController.text.trim() == "adit" &&
-        _passwordController.text.trim() == "095") {
+    if (_usernameController.text.trim() == "123230100" &&
+        _passwordController.text.trim() == "informatika") {
       debugPrint('berhasil login');
       Navigator.pushAndRemoveUntil(
         context,
@@ -41,11 +41,9 @@ class _LoginScreenState extends State<LoginScreen> {
       });
 
       if (_isValidationError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('username atau passwors salah'),
-          ),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('username atau passwors salah')));
       }
     }
   }

@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:proyek_kuis/model/animal_model.dart';    // Model Animal
 import 'package:proyek_kuis/model/game.dart';
-import 'package:proyek_kuis/widget/card_game.dart';
+import 'package:proyek_kuis/widget/card_animal.dart';     // Import CardAnimal (BARU)
 
 class CardList extends StatelessWidget {
-  final List<Game> games;
-  final Function(int) isFavorited;
-  final Function(int) onFavoriteTab;
+  final List<Game> animals;                             // GANTI: Game → Animal
+  final Function(String) isFavorited;                     // GANTI: int → String
+  final Function(String) onFavoriteTab;                   // GANTI: int → String
+  
   const CardList({
     super.key,
-    required this.games,
+    required this.animals,                                // GANTI: games → animals
     required this.onFavoriteTab,
     required this.isFavorited,
   });
@@ -18,11 +20,10 @@ class CardList extends StatelessWidget {
     return ListView.builder(
       padding: const EdgeInsets.symmetric(vertical: 8),
       physics: const BouncingScrollPhysics(),
-      itemCount: games.length,
+      itemCount: animals.length,                           // GANTI: games.length
       itemBuilder: (context, index) {
-        return CardGame(
-          key: key,
-          game: games[index],
+        return CardAnimal(                                 // PASTIKAN: CardAnimal bukan CardGame
+          animal: animals[index],                          // PASTIKAN: parameter 'animal' bukan 'game'
           onFavoriteTab: onFavoriteTab,
           isFavorited: isFavorited,
         );
